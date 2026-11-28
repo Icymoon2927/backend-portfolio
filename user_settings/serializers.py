@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Setting
+from .models import Setting, SettingHistory
 
 
 class SettingSerializer(serializers.ModelSerializer):
@@ -14,3 +14,9 @@ class SettingSerializer(serializers.ModelSerializer):
             if field in data and isinstance(data[field], str):
                 data[field] = data[field].lower()
         return super().to_internal_value(data)
+
+
+class SettingHistorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SettingHistory
+        fields = ['id', 'key', 'action', 'old_value', 'new_value', 'changed_at']

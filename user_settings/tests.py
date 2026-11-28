@@ -40,3 +40,12 @@ class SettingAPITests(APITestCase):
     def test_missing_setting_returns_404(self):
         response = self.client.get("/api/settings/doesnotexist/")
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_history_records_changes(self):
+        self.client.post("/api/settings/", {"key": "career", "value": "backend"}, format="json")
+        self.client.put("/api/settings/career/", {"key": "career", "value": "engineer"}, format="json")
+        self.client.delete("/api/settings/career/")
+
+        response = self.client.get("/api/history/")
+        actions = [entry["action"] for entry in response.data]
+        self.assertEqual(actions, ["deleted", "updated", "created"])     
